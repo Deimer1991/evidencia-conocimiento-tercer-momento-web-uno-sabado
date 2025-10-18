@@ -6,7 +6,7 @@ R//1.1 Es una estructura de datos que registra el orden en que las funciones son
 
 La anologia para explicar esta estructura de datos: 
 
-CEPILLADO DE DIENTES
+**CEPILLADO DE DIENTES**
 
 Tienes un funcion principal
 cepillarseLosDientes() entra al Call Stack.
@@ -51,11 +51,13 @@ contar(1);
 
 Esto en otras palabras lo que crea es un bucle infinito
 
+*#*********************************************************************************************************************************************
+
 ### Pregunta 2: Los Callbacks
 
 * **2.1.** ¿Qué es un **"callback"** en JavaScript? Explica con tus propias palabras para qué se utilizaban principalmente en el contexto asíncrono.
 
-R// 2.1 Un callback es una función que se pasa como argumento a otra función, y que se ejecuta después de que esa función termina su tarea.
+**R//** 2.1 Un callback es una función que se pasa como argumento a otra función, y que se ejecuta después de que esa función termina su tarea.
 
 En el contexto asíncrono, los callbacks se usaban principalmente para ejecutar código después de que una tarea lenta terminara,
 permitiendo que JavaScript siguiera funcionando sin detenerse mientras esperaba el resultado.
@@ -109,7 +111,7 @@ obtenerUsuario(1, function (error, usuario) {
   });
 });
 
-LEGIBILIDAD
+**LEGIBILIDAD**
 
 Cada callback está dentro de otro, creando una estructura en forma de pirámide:
 
@@ -120,8 +122,169 @@ Cada callback está dentro de otro, creando una estructura en forma de pirámide
 Esto se llama “Pyramid of Doom”:
 cada nivel añade sangría y hace que el flujo sea más difícil de seguir.
 
-MANTENIMIENTO
+**MANTENIMIENTO**
 
 1. Si mañana necesitas agregar otro paso (por ejemplo, confirmar el pago), tendrías que anidar aún más callbacks.
 2. Si quieres cambiar el orden de las operaciones, tendrás que reestructurar gran parte del código.
 3. Si una de las funciones cambia su forma de llamar al callback, puedes romper toda la cadena.
+
+
+
+#************************************************************************************************************************
+
+* **3.1.** ¿Qué es una **API** ? Explícalo de forma sencilla, como si se lo estuvieras explicando a alguien que no es programador.
+
+R// 3.1 Una API es una intermediaria que permite que dos programas diferentes se comuniquen entre sí.
+Tú no necesitas saber cómo funciona el sistema interno.
+Solo necesitas pedir algo usando la API, y ella te da el resultado.
+
+
+* **3.2.** ¿Qué es una **API REST**? Describe brevemente sus características principales o principios.
+
+R// 3.2 Una API REST es como una API normal, pero con un conjunto de buenas prácticas que hacen que sea más fácil de entender, usar y mantener.
+Una API REST es una forma ordenada y estándar de construir APIs que usan HTTP para permitir que distintos sistemas intercambien datos de manera sencilla, clara y eficiente.
+
+**CARACTERISTICAS**
+
+1. Basada en HTTP
+
+Usa los mismos métodos del protocolo web que usamos al navegar:
+
+GET → para obtener datos
+POST → para crear datos
+PUT → para actualizar datos
+DELETE → para eliminar datos
+
+2. Usa recursos (resources)
+Todo en una API REST es un recurso
+
+3. Usa formatos estándar de datos
+Normalmente las respuestas se envían en formato JSON, que es fácil de leer tanto para humanos como para máquinas.
+
+4. Sin estado (Stateless)
+Cada petición al servidor no depende de ninguna anterior.
+Es decir, el servidor no recuerda quién eres entre una solicitud y otra.
+Si necesitas autenticación, se envía en cada petición
+
+5. Usa URLs claras y estructuradas
+Se diseña con rutas lógicas y organizadas, por ejemplo:
+
+6. Separación entre cliente y servidor
+El cliente (por ejemplo, una app o página web) y el servidor (donde están los datos) trabajan por separado.
+Esto permite cambiar uno sin afectar el otro.
+
+* **3.3.** ¿Qué es un **Endpoint**? En el contexto de la API de Rick and Morty (`https://rickandmortyapi.com/api/character/2`), ¿qué parte de la URL representa el endpoint y qué información específica esperarías obtener de él?
+
+**R//** 3.3 Un endpoint es una URL dentro de una API que representa un recurso o acción específica a la que puedes acceder mediante una solicitud HTTP.
+
+**ENDPOINT**
+
+/api/character/2
+
+**DEVUELVE** 
+
+Los datos completos del personaje con ID 2
+
+  "id": 2,
+  "name": "Morty Smith",
+  "status": "Alive",
+  "species": "Human",
+  "type": "",
+  "gender": "Male",
+  "origin": {
+    "name": "Earth (C-137)",
+    "url": "https://rickandmortyapi.com/api/location/1"
+  },
+  "location": {
+    "name": "Earth (Replacement Dimension)",
+    "url": "https://rickandmortyapi.com/api/location/20"
+  },
+  "image": "https://rickandmortyapi.com/api/character/avatar/2.jpeg",
+  "episode": [
+    "https://rickandmortyapi.com/api/episode/1",
+    "https://rickandmortyapi.com/api/episode/2",
+    ...
+    "https://rickandmortyapi.com/api/episode/51",
+  ],
+  "url": "https://rickandmortyapi.com/api/character/2",
+  "created"
+
+
+
+* **3.4.** ¿Para qué sirve una herramienta como **Postman** o **Thunder Client** (la extensión de VS Code)? Describe su función principal en el desarrollo de software.
+
+**R//** son utilidades diseñadas para probar y trabajar con APIs de una forma visual, rápida y sencilla, sin necesidad de escribir todo el código desde cero.
+Postman y Thunder Client sirven para enviar peticiones y probar APIs sin necesidad de programar, ayudándote a entender cómo funcionan, verificar respuestas y detectar errores de manera visual.
+
+**En el desarrollo de software, su función principal es:**
+
+1. Probar endpoints de una API
+Antes de integrar una API en una aplicación, el desarrollador la prueba en Postman o Thunder Client para asegurarse de que los datos y respuestas sean correctos.
+2. Depurar y diagnosticar errores
+Si algo falla (por ejemplo, no se reciben datos o hay un error 404), la herramienta permite analizar qué parte de la petición está mal (la URL, los encabezados, el cuerpo, etc.).
+3. Diseñar y documentar APIs
+En proyectos grandes, se usa para organizar, guardar y compartir colecciones de endpoints entre el equipo de desarrollo.
+4. Ahorrar tiempo
+No es necesario escribir un programa completo solo para hacer una prueba; basta con configurar la solicitud y presionar “Send”.
+
+* **3.5. Códigos de Estado HTTP:** Investiga y explica qué representa cada una de las siguientes familias de códigos de estado. Para cada familia, menciona al menos un ejemplo de código específico y lo que significa. 🆕
+
+    * **Codigos (100-199):** 
+
+    ¿Cuál es su propósito general?
+    Indican que el servidor recibió la solicitud y aún está procesándola.
+    
+    ¿Qué indican este tipo de respuestas?
+    Que el cliente puede continuar con la solicitud o esperar más información.
+
+    100 Continue: El servidor recibió correctamente una parte de la solicitud, y el cliente puede seguir enviando el resto
+
+    * **Codigos (200-299):**
+    
+     ¿Cuál es su propósito general?
+     Indican que la solicitud fue recibida, comprendida y procesada correctamente.
+     
+    ¿Qué indican este tipo de respuestas?
+    Todo salió bien
+
+    200 OK: La solicitud fue exitosa y el servidor devolvió los datos esperados.
+    201 Created: Se creó un nuevo recurso (por ejemplo, al registrar un nuevo usuario).
+
+    * **Codigos (300-399):** 
+
+    ¿Cuál es su propósito general?
+    Indican que el recurso solicitado ha cambiado de ubicación y el cliente debe seguir otra dirección (URL)
+    
+    ¿Qué indican este tipo de respuestas?
+    El cliente necesita realizar otra solicitud a una nueva URL
+
+    301 Moved Permanently: El recurso fue movido de forma permanente a otra dirección   
+    302 Found: Redirección temporal; el recurso está momentáneamente en otra URL
+
+    * **Codigos (400-499):**
+
+    ¿Cuál es su propósito general?
+    Indican que hubo un problema en la solicitud enviada por el cliente  
+    
+    ¿Qué indican este tipo de respuestas?
+    El servidor no puede procesar la solicitud porque hay un error del lado del cliente.
+
+    400 Bad Request: La solicitud tiene un formato incorrecto o incompleto.
+    401 Unauthorized: Se necesita autenticación (no hay token o credenciales).
+    404 Not Found: El recurso solicitado no existe (por ejemplo, una URL incorrecta).
+
+    * **Codigos (500-599):**
+
+     ¿Cuál es su propósito general?
+     Indican que la solicitud del cliente era válida, pero el servidor falló al intentar procesarla.
+
+     ¿Qué indican este tipo de respuestas?
+     Un error interno o problema del lado del servidor.
+
+     500 Internal Server Error: Error general del servidor (por ejemplo, fallo en el código o la base de datos).
+     503 Service Unavailable: El servidor no está disponible temporalmente (por mantenimiento o sobrecarga).
+
+
+#******************************************************************************************************************************************
+
+
