@@ -287,4 +287,38 @@ No es necesario escribir un programa completo solo para hacer una prueba; basta 
 
 #******************************************************************************************************************************************
 
+### Pregunta 4: Las Promesas (La solución elegante)
 
+* **4.1.** ¿Qué es una **Promesa (`Promise`)** en JavaScript? Describe detalladamente sus tres estados posibles: `pending`, `fulfilled` y `rejected`.
+
+R// Una Promesa en JavaScript es un objeto especial que representa el resultado eventual (éxito o fallo) de una operación asíncrona, es decir, una tarea que toma tiempo, como pedir datos a un servidor o leer un archivo.
+
+**ESTADOS**
+
+1. pending (Pendiente)
+La promesa está en proceso, aún no se sabe si se cumplirá o fallará.
+
+2. fulfilled (cumplida / resuelta)
+La promesa se resolvió con éxito y devolvió un resultado.
+
+3. rejected (rechazada)
+La promesa falló, ocurrió un error o no pudo completarse.
+
+* **4.2.** ¿Cómo resuelven las promesas el problema del "Callback Hell"? Explica el papel que juegan los métodos `.then()`, `.catch()` y `.finally()` en el manejo de una promesa.
+
+R// Las Promesas permiten encadenar las operaciones de forma más limpia y legible, evitando la anidación excesiva.
+Las promesas simplifican el manejo del código asíncrono, reemplazando la anidación compleja de callbacks con una cadena ordenada de métodos (then(), catch(), finally()), haciendo el código más legible, limpio y fácil de depurar.
+
+**METODOS**
+
+1. then()
+Se ejecuta cuando la promesa se cumple (fulfilled).
+Recibe el valor resuelto y permite encadenar otra acción.
+
+2️.catch()
+Se ejecuta si la promesa es rechazada (rejected).
+Sirve para capturar y manejar errores en cualquier parte de la cadena.
+
+3. finally()
+Se ejecuta siempre, sin importar si la promesa fue exitosa o falló.
+Ideal para acciones finales como limpiar recursos, cerrar conexiones o mostrar mensajes de fin.
