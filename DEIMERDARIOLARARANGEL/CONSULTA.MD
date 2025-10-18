@@ -132,6 +132,8 @@ cada nivel añade sangría y hace que el flujo sea más difícil de seguir.
 
 #************************************************************************************************************************
 
+### Pregunta 3: El Mundo de las APIs 
+
 * **3.1.** ¿Qué es una **API** ? Explícalo de forma sencilla, como si se lo estuvieras explicando a alguien que no es programador.
 
 R// 3.1 Una API es una intermediaria que permite que dos programas diferentes se comuniquen entre sí.
@@ -322,3 +324,68 @@ Sirve para capturar y manejar errores en cualquier parte de la cadena.
 3. finally()
 Se ejecuta siempre, sin importar si la promesa fue exitosa o falló.
 Ideal para acciones finales como limpiar recursos, cerrar conexiones o mostrar mensajes de fin.
+
+
+#*********************************************************************************************************************************************
+
+### Pregunta 5: Async/Await (Azúcar sintáctico)
+
+* **5.1.** ¿Qué son las palabras clave **`async`** y **`await`**? ¿Qué problema vienen a solucionar o mejorar en comparación con el uso de `.then()` y `.catch()`?
+
+R// Las palabras clave **async** y *await* en JavaScript son una evolución natural de las Promesas, diseñadas para hacer que el código asíncrono se vea y se lea como si fuera código síncrono, más limpio y fácil de entender.
+
+La introducción **async** y *await* en JavaScript vino a solucionar un problema de *legibilidad*, *control* y *mantenimiento* en el manejo del código asíncrono, especialmente cuando se trabaja con Promesas encadenadas o procesos dependientes entre sí.
+
+
+* **5.2.** A menudo se dice que `async/await` es "azúcar sintáctico" sobre las Promesas. ¿Qué significa esta afirmación? Explícalo con tus palabras.
+
+R// Esta afirmación indica que es una forma más simple y elegante de escribir algo que ya se podía hacer antes, pero de manera más compleja o menos legible.
+
+* **5.3.** Tomando como base el código que creaste para la pregunta 4.3, reescríbelo utilizando la sintaxis `async/await` y un bloque `try...catch` para manejar tanto el caso de éxito como el de error.
+
+R//
+
+**CODIGO REESTRUCTURADO**
+
+function obtenerUsuario(id) {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      console.log(" Usuario obtenido");
+      resolve({ id: id, nombre: "Deimer" });
+    }, 1000);
+  });
+}
+
+function obtenerPedidos(usuario) {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      console.log(" Pedidos obtenidos para", usuario.nombre);
+      resolve(["pedido1", "pedido2"]);
+    }, 1000);
+  });
+}
+
+function obtenerDetalles(pedido) {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      console.log(" Detalles obtenidos de", pedido);
+      resolve({ pedido: pedido, total: 150 });
+    }, 1000);
+  });
+}
+
+async function procesarPedido() {
+  try {
+    const usuario = await obtenerUsuario(1);
+    const pedidos = await obtenerPedidos(usuario);
+    const detalles = await obtenerDetalles(pedidos[0]);
+    console.log("✅ Resultado final:", detalles);
+  } catch (error) {
+    console.error(" Ocurrió un error:", error);
+  } finally {
+    console.log(" Proceso finalizado ");
+  }
+}
+
+procesarPedido();
+
